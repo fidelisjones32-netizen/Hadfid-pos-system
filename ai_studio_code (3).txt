@@ -1,0 +1,54 @@
+import React from 'react';
+import Barcode from 'react-barcode';
+
+export const Receipt = ({ sale }: any) => {
+  return (
+    <div className="w-[80mm] p-4 font-mono text-xs">
+      <div className="text-center mb-4">
+        <h1 className="text-lg font-bold">HADFID POS</h1>
+        <p>Biashara St, Nairobi, Kenya</p>
+        <p>Tel: +254 700 000 000</p>
+        <p>KRA PIN: P012345678Q</p>
+      </div>
+
+      <div className="border-b border-dashed mb-2 pb-2">
+        <p>Date: {new Date().toLocaleString()}</p>
+        <p>Receipt: #{sale.id?.slice(-6).toUpperCase()}</p>
+        <p>Payment: {sale.paymentMethod}</p>
+      </div>
+
+      <table className="w-full mb-4">
+        <thead>
+          <tr className="border-b">
+            <th className="text-left">Item</th>
+            <th className="text-center">Qty</th>
+            <th className="text-right">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sale.items.map((item: any) => (
+            <tr key={item.id}>
+              <td>{item.name}</td>
+              <td className="text-center">{item.qty}</td>
+              <td className="text-right">{item.sellingPrice * item.qty}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div className="border-t border-dashed pt-2 font-bold text-sm">
+        <div className="flex justify-between">
+          <span>TOTAL (KES):</span>
+          <span>{sale.total}</span>
+        </div>
+      </div>
+
+      <div className="text-center mt-6">
+        <p>Thank you for your business!</p>
+        <div className="flex justify-center mt-2 scale-75">
+          <Barcode value={sale.id || "000000"} height={40} />
+        </div>
+      </div>
+    </div>
+  );
+};
